@@ -7,13 +7,13 @@ function parser(input) {
 }
 
 var data = getData(PUZZLE_INPUT_PATH)(parser);
-var numberMap = new Map();
+var frequencies = new Map();
 
-data.forEach(n => numberMap.has(n) ? numberMap.set(n, numberMap.get(n) + 1) : numberMap.set(n, 0));
-var numberMapSorted = Array.from(numberMap).sort(([_k1, v1], [_k2, v2]) => v2 - v1)
+data.forEach(n => frequencies.has(n) ? frequencies.set(n, frequencies.get(n) + 1) : frequencies.set(n, 1));
+var sorted = Array.from(frequencies).sort((a, b) => b[1] - a[1])
 
-var p1 = product(numberMapSorted.slice(0, 3).map(([k, _]) => k));
-var p2 = product(numberMapSorted.slice(-3).map(([k, _]) => k));
+var top_three_product = product(sorted.slice(0, 3).map(([k]) => k));
+var bottom_three_product = product(sorted.slice(-3).map(([k]) => k));
 
-console.log("Part 1:", p1);
-console.log("Part 2:", p2);
+console.log("Part 1:", top_three_product);
+console.log("Part 2:", bottom_three_product);
